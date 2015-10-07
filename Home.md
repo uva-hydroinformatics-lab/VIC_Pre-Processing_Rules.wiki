@@ -1,6 +1,6 @@
-precipitation.r
+# precipitation.r
 
-processncdcPrcp.r
+## processncdcPrcp.r
 
 Description: Process precipitation data from study area.
 
@@ -13,10 +13,6 @@ Compiler used: g++
 Operating system: Ubuntu
 Input files: prcpncdc.inf, one or more weather station files 
 Output files: prcp.daily, prcp.inf
-
-
-
-
 
 2. Formatting the combined data:
 •	iRODS sub-rule name: readPreprocDly
