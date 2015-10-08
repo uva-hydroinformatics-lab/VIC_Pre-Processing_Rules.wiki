@@ -289,3 +289,18 @@ Additional script is used to set the input files script: run_vicinput.scr
 
 Input file: adjprcp_rsm.rsc, adjtmax_grid.grd, adjtmin_grid.grd, and mask_125.asc
 Output files: meteoCombined/data_*_
+
+### getNCARwind.r
+
+Description: Collect wind speed data from NCEP/NCAR.
+
+Shell scripts used: getwind.scr
+Argument file: None
+
+This script sets the limits  for the lat and long, output directory, and uses the ncks tool for conversion of the netCDF data to text
+
+Additional script is used to set the input files script: run_vicinput.scr
+
+Input file: gauss_t62_lat.list, gauss_t62_lon.list
+Output files: raw_wind/uwnd.*.asc, raw_wind/vwnd*.asc
+
