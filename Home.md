@@ -1,7 +1,7 @@
 # Software Details for the VIC/iRODS Data Pre-Processing Pipeline
 
 ##### Bakinam T. Essawy*
-##### Johnathon L. Goodall*
+##### Jonathon L. Goodall*
 ###### *Department of Civil and Environmental Engineering, University of Virginia, Charlottesville, Virginia 
 
 
