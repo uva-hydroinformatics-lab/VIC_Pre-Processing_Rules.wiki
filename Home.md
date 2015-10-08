@@ -18,7 +18,9 @@ Source code: convertPrcp.cpp
 Source code language: C++
 Compiler used: g++ 
 Operating system: Ubuntu
+
 Input files: prcpncdc.inf, one or more weather station files 
+
 Output files: prcp.daily, prcp.inf
 
 ### readPreprocDly.r
@@ -34,6 +36,7 @@ Source code language: FORTRAN
 Compiler used: f77 –o 
 Additional information from the FORTRAN code:
 This program reads the output from the script previous script and formats the daily precipitation so the regrid program can read them. It uses the daily data and the station information files
+
 Output file: prcpncdc.daily
 
 ### precTobAdj.r
@@ -49,7 +52,9 @@ Source code language: FORTRAN
 Compiler used: f77 –o 
 Additional information from the FORTRAN code:
 This program reads the output from the read_prec_dly.f program and adjusts the daily precipitation to account for the time of observation for each gauge. This prepares a new file in the same format as the .fmt file for input to the regridding program.
+
 Input files: basin_prcp.fmt, prcp.inf, and coop_tob.his
+
 Output file: basin_prcp_adj.fmt
 
 ### createMask.r
@@ -72,7 +77,9 @@ This script will store the content of the regridPrcp directory to the tmp direct
 
 Shell scripts used: regrd_prcp.scr
 Argument file: None 
+
 Input files: regrdPrcp  
+
 Output files: prcp.log, adjprcp_grid.grd
 
 
@@ -97,7 +104,9 @@ Argument files: None
  
 Additional information from the additional script run.mk_monthly.scr:
 This script is used to run 'mk_monthly'. The output directory for 'jan.monthly, feb.monthly, etc, must be made before program execution. binflag=1 means data is in 2-byte signed binary formatmult is the data multiplier (saved as data*mult) -- only used for binary    
+
 Input files: 'mk_monthly/*
+
 Output file: mk_mnth/monthly.*
 
 ### mkPrism.r
@@ -115,4 +124,5 @@ Additional information from the script:
 This program reads the prism data (C.Daly et al 1993) and converts them into    monthly gridded data at a chosen resolution. The program needs a maskfile  as input together with the prism rawdata.  The rawdata used in this program is located at /can-usa-prism/can_us_prism.jan . These files contains prism data for USA. If other prism rawdatafiles  are used, then lines 28 to 38 should be changed in this program. If there are gridcells forexample in Canada that the prism data is not covering. The no_data value will be written in the outputfiles corresponding gridcell . The rescaling program will check for this void value at a later stage and the  precip value will not be scaled for this gridcell.
 
 Input files: mask_125.asc, prism-rawdata/can_us_prism.* 
+
 Output file: Prism/prisim.*
