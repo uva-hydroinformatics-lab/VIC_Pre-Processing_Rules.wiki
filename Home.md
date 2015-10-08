@@ -15,10 +15,15 @@ Shell scripts used: run_convert_prcp.scr
 Argument file: None 
 
 Source code: convertPrcp.cpp 
+
 Source code language: C++
+
 Compiler used: g++ 
+
 Operating system: Ubuntu
+
 Input files: prcpncdc.inf, one or more weather station files 
+
 Output files: prcp.daily, prcp.inf
 
 ### readPreprocDly.r
