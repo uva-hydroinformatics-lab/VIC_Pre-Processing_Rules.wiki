@@ -15,15 +15,10 @@ Shell scripts used: run_convert_prcp.scr
 Argument file: None 
 
 Source code: convertPrcp.cpp 
-
 Source code language: C++
-
 Compiler used: g++ 
-
 Operating system: Ubuntu
-
 Input files: prcpncdc.inf, one or more weather station files 
-
 Output files: prcp.daily, prcp.inf
 
 ### readPreprocDly.r
@@ -69,3 +64,14 @@ Source code language: Python
 Libraries used: sys, Image, logging, gdal
 Input files: DEM.tif,  
 Output files: mask_125.asc
+
+### regridPrcp.r
+
+Description: Regridding the precipitation data for the basin
+This script will store the content of the regridPrcp directory to the tmp directory under the name of prcp.log
+
+Shell scripts used: regrd_prcp.scr
+Argument file: None 
+Input files: regrdPrcp  
+Output files: prcp.log
+
