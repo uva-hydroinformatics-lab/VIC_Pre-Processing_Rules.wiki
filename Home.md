@@ -2,7 +2,7 @@
 
 ##### Bakinam T. Essawy*
 ##### Johnathon L. Goodall*
-####### *Department of Civil and Environmental Engineering, University of Virginia, Charlottesville, Virginia 
+###### *Department of Civil and Environmental Engineering, University of Virginia, Charlottesville, Virginia 
 
 
 ## precipitation.r
