@@ -151,3 +151,36 @@ This program rescales the gridded data from the program regrid with  the ratio o
 Input files: mask_125.asc, mk_mnth/monthly.*, Prism/prism.*, adjprcp_grid.grd
 
 Output files: adjprcp_rsm.rsc
+
+### processncdcTmax.r
+
+Description: Process maximum temperature data from study area
+
+Shell scripts used: run_convert_tmax.scr
+Argument file: None 
+
+Source code: convertTmax.cpp 
+Source code language: C++
+Compiler used: gcc -o 
+Operating system: Ubuntu
+
+Input files: stationinfo.txt, Climate stations.
+
+Output files: Tmax/ tmax.daily
+
+### readPreprocTmaxDly.r
+
+Description: Formatting the combined data
+
+Shell scripts used: inputTmax.scr
+Argument file: tmax.daily, tmax.inf and basin_tmax.fmt 
+
+Source code: read_temp_dly.f 
+Source code language: FORTRAN 
+Compiler used: f77 -o 
+Operating system: Ubuntu
+
+Additional information from the script:
+This program reads the output from the script inputPrcp.scr and formats the daily temperature so the regrid program can read them. Only the .fmt (cmb_prcp.fmt) file is output
+
+Output files: basin_tmax.fmt
