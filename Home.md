@@ -73,5 +73,29 @@ This script will store the content of the regridPrcp directory to the tmp direct
 Shell scripts used: regrd_prcp.scr
 Argument file: None 
 Input files: regrdPrcp  
-Output files: prcp.log
+Output files: prcp.log, adjprcp_grid.grd
 
+
+### mkMonthlyPrcp.r
+
+Description: Estimate monthly precipitation from NCDC data
+
+
+Shell scripts used: mk_monthly_ir.scr
+Argument files: None
+
+Source code: mk_monthly.c
+Source code language: C
+Compiler used: gcc –o  
+Additional information from the C code:
+This program reads the output file from the regridding program (adjprcp_grid.grd). It then generates monthly values for jan,feb,mar,etc that will be used together with PRISM data to scale the timeseries in each gridcell     
+Input files: adjprcp_grid.grd
+Output file: mk_monthly/*.monthly
+
+Shell scripts used: run.mk_monthly.scr
+Argument files: None
+ 
+Additional information from the additional script run.mk_monthly.scr:
+This script is used to run 'mk_monthly'. The output directory for 'jan.monthly, feb.monthly, etc, must be made before program execution. binflag=1 means data is in 2-byte signed binary formatmult is the data multiplier (saved as data*mult) -- only used for binary    
+Input files: 'mk_monthly/*
+Output file: mk_mnth/monthly.*
