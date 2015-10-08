@@ -99,3 +99,20 @@ Additional information from the additional script run.mk_monthly.scr:
 This script is used to run 'mk_monthly'. The output directory for 'jan.monthly, feb.monthly, etc, must be made before program execution. binflag=1 means data is in 2-byte signed binary formatmult is the data multiplier (saved as data*mult) -- only used for binary    
 Input files: 'mk_monthly/*
 Output file: mk_mnth/monthly.*
+
+### mkPrism.r
+
+Description: estimate monthly PRISM data
+
+
+Shell scripts used: get_prism_ir.scr
+Argument files: None
+
+Source code: get_prism.c
+Source code language: C
+Compiler used: gcc –o  
+Additional information from the script:
+This program reads the prism data (C.Daly et al 1993) and converts them into    monthly gridded data at a chosen resolution. The program needs a maskfile  as input together with the prism rawdata.  The rawdata used in this program is located at /can-usa-prism/can_us_prism.jan . These files contains prism data for USA. If other prism rawdatafiles  are used, then lines 28 to 38 should be changed in this program. If there are gridcells forexample in Canada that the prism data is not covering. The no_data value will be written in the outputfiles corresponding gridcell . The rescaling program will check for this void value at a later stage and the  precip value will not be scaled for this gridcell.
+
+Input files: mask_125.asc, prism-rawdata/can_us_prism.* 
+Output file: Prism/prisim.*
