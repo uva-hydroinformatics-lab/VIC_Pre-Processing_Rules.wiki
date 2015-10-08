@@ -14,20 +14,21 @@ Operating system: Ubuntu
 Input files: prcpncdc.inf, one or more weather station files 
 Output files: prcp.daily, prcp.inf
 
-2. Formatting the combined data:
-•	iRODS sub-rule name: readPreprocDly
-•	Shell script: ” inputPrcp.scr”
-•	Argument files needed to execute the shell script:
-i.	prcp.daily
-ii.	prcp.inf
-iii.	basin_prcp.fmt
-iv.	time frame 1998-2007
-•	Script Language used within the Shell script: Fortran
-•	Script used: 
-•	Compiler: f77 –o
-•	Additional information from the Fortran code:
+## readPreprocDly.r
+
+Description: Formatting the combined data
+
+
+Shell scripts used: inputPrcp.scr
+Argument files:  prcp.daily, prcp.inf, and basin_prcp.fmt
+
+Source code: read_prec_dly.f
+Source code language: FORTRAN
+Compiler used: f77 –o 
+Additional information from the FORTRAN code:
 This program reads the output from the script previous script and formats the daily precipitation so the regrid program can read them. It uses the daily data and the station information files
-•	Output file: prcpncdc.daily
+Output file: prcpncdc.daily
+
 
  
 3. Time of adjustment of the combined data
