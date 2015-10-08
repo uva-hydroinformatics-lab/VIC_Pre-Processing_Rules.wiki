@@ -260,3 +260,32 @@ Additional information from the script:
 This program reads the output from the read_prec_dly.f program  and adjusts the daily precipitation to account for the time of observation for each gauge. This prepares a new file in the same format as the .fmt file for input to the regridding program.
 
 Output files: Tmin/basin_tmin.fmt
+
+### regridTmin.r
+
+Description: Time of adjustment of the combined data
+
+Shell scripts used: regrd_tmin.scr
+Argument file: None
+
+The shell script regrid/Tmin/*o , then the regrdTmin will be stored in the tmp directory under tmin.log
+
+### vicInputMeteoData.r
+
+Description: Run meteorological data (prcp_grid.rsc, tmax_grid.grd and tmin_grid.grd) to create gridded data for the study area.
+
+Shell scripts used: run_vicinput_ir.scr
+Argument file: None
+
+Source code: vicinput.c
+Source code language: C
+Compiler used: gcc -o
+Operating system: Ubuntu
+
+Additional information from the script:
+This program reads the output from A.H.s regridding program and generates the vicinput files. The input needed is prcp, tmin, tmax,maskfile, outp_directory, binary_flag 
+
+Additional script is used to set the input files script: run_vicinput.scr
+
+Input file: adjprcp_rsm.rsc, adjtmax_grid.grd, adjtmin_grid.grd, and mask_125.asc
+Output files: meteoCombined/data_*_
