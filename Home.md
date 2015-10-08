@@ -184,3 +184,62 @@ Additional information from the script:
 This program reads the output from the script inputPrcp.scr and formats the daily temperature so the regrid program can read them. Only the .fmt (cmb_prcp.fmt) file is output
 
 Output files: basin_tmax.fmt
+
+### tmaxTobAdj.r
+
+Description: Time of adjustment of the combined data
+
+Shell scripts used: tmax_tobAdj.scr
+Argument file: tmax_tob_adj.input
+
+Source code: tmax_tob_adj.f 
+Source code language: FORTRAN 
+Compiler used: f77 -o 
+Operating system: Ubuntu
+
+Additional information from the script:
+This program reads the output from the read_prec_dly.f program and adjusts the daily precipitation to account for the time of observation for each gauge. This prepares a new file in the same format as the .fmt file for input to the regridding program.
+
+Input files: Tmax/basin_tmax.fmt, Tmax/tmax.inf and Tmax/tob/coop_tob.his 
+Output files: basin_tmax_adj.fmt
+
+### regridTmax.r
+
+Description: Regridding the maximum temperature data for the basin
+
+Shell scripts used: regridTmax.scr
+Argument file: None
+
+The shell script regrid/Tmax/*o , then the regrdTmax will be stored in the tmp directory under tmax.log.
+
+### processncdcTmin.r
+
+Description: Process minimum temperature data from study area
+
+Shell scripts used: run_convert_tmin.scr
+Argument file:None
+
+Source code: convertTmin.cpp
+Source code language: C++
+Compiler used: g++ -o
+Operating system: Ubuntu
+
+Input files: stationinfo.txt, tminncdc.inf and climate stations
+Output files: tmin.daily, tmin.inf
+
+### readPreprocTminDly.r
+
+Description: Formatting the combined data
+
+Shell scripts used: inputTmin.scr
+Argument file: Tmin/tmin.daily, Tmin/tmin.inf, Tmin/basin_tmin.fmt
+
+Source code: read_temp_dly.f
+Source code language: FORTRAN
+Compiler used: f77 -o
+Operating system: Ubuntu
+
+Additional information from the script:
+This program reads the output from the script inputPrcp_tmax/tmin.scr  and formats the daily temperature so the regrid program can read them Only the *.fmt (cmb_prcp.fmt) file is output
+
+Output files: basin_tmin.fmt
