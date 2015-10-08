@@ -302,5 +302,104 @@ This script sets the limits  for the lat and long, output directory, and uses th
 Additional script is used to set the input files script: run_vicinput.scr
 
 Input file: gauss_t62_lat.list, gauss_t62_lon.list
-Output files: raw_wind/uwnd.*.asc, raw_wind/vwnd*.asc
+Output files: raw_wind/uwnd*.asc, raw_wind/vwnd*.asc
 
+### regridNCARwind.r
+
+Description: Regridding the NCEP/NCAR wind speed data.
+
+Shell scripts used: run_regrid_wind_ir.scr
+Argument file: None
+
+Source code: regrid_wind.c
+Source code language: C
+Compiler used: gcc -o
+Operating system: Ubuntu
+
+This program takes the yearly u-wind and v-wind NCEP/NCAR reanalysis   data and regrids it from the t62-gaussian grid to a grid corresponding  to the input mask file. The required inputs are those listed in the  "run_regrid_wind.scr" file, and the files "gauss_t62_lat.list" and   "gauss_t62_lon.list" must reside in the same directory as this file.  These two files have the global lat/long coordinates of the reanalysis data. The output is one wind timeseries file for each grid cell active in the mask. This program also dumps two other files as output:
+1) wind_latlong.txt which is a list of file names for output          
+ 2) cell_avg.out which is an average for each of 365 days for each cell
+These two files are used in the fill_data.c program, used to fill the wind data files with average daily wind speeds for each cell, for the years of VIC data preceding the reanalysis data.  
+
+Input file:raw_wind directory, gauss_t62_lat.list, gauss_t62_lon.list
+Output files: wind_latlong.txt, cell_avg.out
+
+Another script is used called run_regrid_wind.scr
+This script sets the limits example: start year, start month, end year, end month, min latitude, max latitude, min longitude
+
+Output file: temp_Wind/, gauss_t62_lat.list, gauss_t62_lon.list
+
+
+### combineWind.r
+
+Description: Combine the wind data with meteorological data
+
+Shell scripts used: run_combine_wind_ir.scr
+Argument file: None
+
+Source code: combine_wind.c 
+Source code language: C
+Compiler used: gcc -o
+Operating system: Ubuntu
+Additional script: run_combine_wind.scr for the input data
+Input directory: meteoCombined, temp_wind
+Output Directory: forcingData 
+
+
+### latlonSoil.r
+
+Description: Adding preproc and append data into a combined file.
+
+Shell scripts used: ldas_latlon.scr
+Argument file: mask_125.asc, latlon.txt
+
+Source code: mask2latlon.c
+Source code language: C
+Compiler used: gcc -o
+Operating system: Ubuntu
+Output file: latlon.txt
+
+### ldasSoil.r
+
+Description: Prepare soil data
+
+Shell scripts used: ldas_soil.scr
+Argument file: soil_ldas.txt, latlon.txt, ldassoildata.txt
+
+Source code: create_LDAS_soil_nearest.c
+Source code language: C
+Compiler used: gcc -o
+Operating system: Ubuntu
+Output file: latlon.txt
+
+Additional Information from the script: 
+Create a VIC soil file with the LDAS soil hydraulic parameters */
+Takes two input files:
+   1. LDAS domain soil file
+   2. file containing latitude and longitude for each grid cell 
+NOTE: soil files will be in the 53 column format of VIC 4.0 with 3 soil layers 
+
+Output files: ldassoildata.txt
+
+### ldasVeg.r
+
+Description: Prepare vegetation data
+
+Shell scripts used: ldas_veg.scr
+Argument file: ldas_lai.expanded.vegparams, ldassoildata.txt, ldasvegdata.txt
+
+Source code: create_LDAS_veg_param.c
+Source code language: C
+Compiler used: gcc -o
+Operating system: Ubuntu
+Additional Information from the script: 
+Extracts a vegetation parameter file to match the input soil parameter file. Set up for 1/8 degree LDAS VIC implementation set for 3 root zones and monthly LAI in vegetation parameter file.
+
+Output files: ldasvegdata.txt
+
+
+
+
+
+
+ 
