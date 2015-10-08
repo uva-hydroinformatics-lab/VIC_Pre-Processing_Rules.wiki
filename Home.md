@@ -52,3 +52,15 @@ This program reads the output from the read_prec_dly.f program and adjusts the d
 Input files: basin_prcp.fmt, prcp.inf, and coop_tob.his
 Output file: basin_prcp_adj.fmt
 
+### createMask.r
+
+Description: Create mask (ascii file) for the study area
+
+Shell scripts used: run_convert_tif_ascii.scr
+Argument file: None 
+
+Source code: convert_tif_ascii.py, tiff2ascii.py
+Source code language: Python
+Libraries used: sys, Image, logging, gdal
+Input files: DEM.tif,  
+Output files: mask_125.asc
