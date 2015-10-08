@@ -243,3 +243,20 @@ Additional information from the script:
 This program reads the output from the script inputPrcp_tmax/tmin.scr  and formats the daily temperature so the regrid program can read them Only the *.fmt (cmb_prcp.fmt) file is output
 
 Output files: basin_tmin.fmt
+
+### tminTobAdj.r
+
+Description: Time of adjustment of the combined data
+
+Shell scripts used: tmin_tobAdj.scr
+Argument file: tmin_tob_adj.input
+
+Source code: tmin_tob_adj.f
+Source code language: FORTRAN
+Compiler used: f77 -o
+Operating system: Ubuntu
+
+Additional information from the script:
+This program reads the output from the read_prec_dly.f program  and adjusts the daily precipitation to account for the time of observation for each gauge. This prepares a new file in the same format as the .fmt file for input to the regridding program.
+
+Output files: Tmin/basin_tmin.fmt
