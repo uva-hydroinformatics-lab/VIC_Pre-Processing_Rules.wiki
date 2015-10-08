@@ -51,3 +51,4 @@ Additional information from the FORTRAN code:
 This program reads the output from the read_prec_dly.f program and adjusts the daily precipitation to account for the time of observation for each gauge. This prepares a new file in the same format as the .fmt file for input to the regridding program.
 Input files: basin_prcp.fmt, prcp.inf, and coop_tob.his
 Output file: basin_prcp_adj.fmt
+
