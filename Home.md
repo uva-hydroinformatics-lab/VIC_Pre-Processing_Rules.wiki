@@ -1,6 +1,13 @@
-# precipitation.r
+# Software Details for the VIC/iRODS Data Pre-Processing Pipeline
 
-## processncdcPrcp.r
+###Bakinam T. Essawy*
+###Johnathon L. Goodall*
+###*Department of Civil and Environmental Engineering, University of Virginia, Charlottesville, Virginia 
+
+
+## precipitation.r
+
+### processncdcPrcp.r
 
 Description: Process precipitation data from study area.
 
@@ -14,7 +21,7 @@ Operating system: Ubuntu
 Input files: prcpncdc.inf, one or more weather station files 
 Output files: prcp.daily, prcp.inf
 
-## readPreprocDly.r
+### readPreprocDly.r
 
 Description: Formatting the combined data
 
