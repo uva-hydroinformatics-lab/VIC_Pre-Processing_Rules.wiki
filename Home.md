@@ -67,7 +67,9 @@ Argument file: None
 Source code: convert_tif_ascii.py, tiff2ascii.py
 Source code language: Python
 Libraries used: sys, Image, logging, gdal
+
 Input files: DEM.tif,  
+
 Output files: mask_125.asc
 
 ### regridPrcp.r
@@ -96,7 +98,9 @@ Source code language: C
 Compiler used: gcc –o  
 Additional information from the C code:
 This program reads the output file from the regridding program (adjprcp_grid.grd). It then generates monthly values for jan,feb,mar,etc that will be used together with PRISM data to scale the timeseries in each gridcell     
+
 Input files: adjprcp_grid.grd
+
 Output file: mk_monthly/*.monthly
 
 Shell scripts used: run.mk_monthly.scr
@@ -126,3 +130,24 @@ This program reads the prism data (C.Daly et al 1993) and converts them into    
 Input files: mask_125.asc, prism-rawdata/can_us_prism.* 
 
 Output file: Prism/prisim.*
+
+
+### mkRescale.r
+
+Description: Rescaling the precipitation data
+
+Shell scripts used: rescale_ir.scr
+Argument file: None 
+
+Source code: convertPrcp.cpp 
+Source code language: C
+Compiler used: gcc -o 
+Operating system: Ubuntu
+
+Additional information from the script:
+This program rescales the gridded data from the program regrid with  the ratio of  precipvalue in cell * (prism.jan/monthly.jan). This is done to achieve monthly precipitation in each grid cell equal to prism monthly meansInputfiles are the gridded data file, monthly values (mk_monthly)  and prism monthly values (get_prism).  Output is a new rescaled gridded  file that can be turned into the final VIC input files.
+
+
+Input files: mask_125.asc, mk_mnth/monthly.*, Prism/prism.*, adjprcp_grid.grd
+
+Output files: adjprcp_rsm.rsc
