@@ -211,6 +211,9 @@ Shell scripts used: regridTmax.scr
 Argument file: None
 
 The shell script regrid/Tmax/*o , then the regrdTmax will be stored in the tmp directory under tmax.log.
+Input files: Tmax/tmax.inf, Basin/mask_125.asc and Tmax/basin_tmax_adj.fmt
+Output Files: Tmax/adjtmax_grid.grd
+
 
 ### processncdcTmin.r
 
@@ -269,6 +272,9 @@ Shell scripts used: regrd_tmin.scr
 Argument file: None
 
 The shell script regrid/Tmin/*o , then the regrdTmin will be stored in the tmp directory under tmin.log
+
+Input files: Tmin/tmin.inf, Basin/mask_125.asc and Tmin/basin_tmin_adj.fmt
+Output Files: Tmin/adjtmin_grid.grd
 
 ### vicInputMeteoData.r
 
