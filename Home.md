@@ -37,7 +37,7 @@ Compiler used: f77 –o
 Additional information from the FORTRAN code:
 This program reads the output from the script previous script and formats the daily precipitation so the regrid program can read them. It uses the daily data and the station information files
 
-Output file: prcpncdc.daily
+Output file: basin_prcp.fmt
 
 ### precTobAdj.r
 
