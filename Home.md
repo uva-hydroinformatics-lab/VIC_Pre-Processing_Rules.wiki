@@ -346,7 +346,7 @@ Source code language: C
 Compiler used: gcc -o
 Operating system: Ubuntu
 Additional script: run_combine_wind.scr for the input data
-Input directory: meteoCombined, temp_wind
+Input directory: meteoCombined, temp_wind, latlong99.txt
 Output Directory: forcingData 
 
 
