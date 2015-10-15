@@ -164,9 +164,9 @@ Source code language: C++
 Compiler used: gcc -o 
 Operating system: Ubuntu
 
-Input files: basin_tmax.fmt, tmax.inf and coop_tob.his
+Input files: stationinfo.txt, climate/*
 
-Output files: Tmax/ basin_tmax_adj.fmt
+Output files: Tmax/tmax.inf, Tmax/tmax.daily
 
 ### readPreprocTmaxDly.r
 
