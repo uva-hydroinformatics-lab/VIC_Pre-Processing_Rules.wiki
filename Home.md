@@ -327,13 +327,11 @@ This program takes the yearly u-wind and v-wind NCEP/NCAR reanalysis   data and 
  2) cell_avg.out which is an average for each of 365 days for each cell
 These two files are used in the fill_data.c program, used to fill the wind data files with average daily wind speeds for each cell, for the years of VIC data preceding the reanalysis data.  
 
-Input file:raw_wind directory, gauss_t62_lat.list, gauss_t62_lon.list
-Output files: wind_latlong.txt, cell_avg.out
 
 Another script is used called run_regrid_wind.scr
 This script sets the limits example: start year, start month, end year, end month, min latitude, max latitude, min longitude
-
-Output file: temp_Wind/, gauss_t62_lat.list, gauss_t62_lon.list
+Input file:raw_wind directory, gauss_t62_lat.list, gauss_t62_lon.list, Basin/mask_125.asc
+Output file: wind_latlong.txt, temp_Wind/
 
 
 ### combineWind.r
