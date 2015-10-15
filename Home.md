@@ -19,7 +19,7 @@ Source code language: C++
 Compiler used: g++ 
 Operating system: Ubuntu
 
-Input files: prcpncdc.inf, one or more weather station files 
+Input files: stationinfo.txt, one or more weather station files 
 
 Output files: prcp.daily, prcp.inf
 
