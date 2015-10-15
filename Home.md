@@ -80,9 +80,9 @@ This script will store the content of the regridPrcp directory to the tmp direct
 Shell scripts used: regrd_prcp.scr
 Argument file: None 
 
-Input files: regrdPrcp  
+Input files: prcp.inf, basin_prcp_adj.fmt, mask_125.asc
 
-Output files: prcp.log, adjprcp_grid.grd
+Output files: adjprcp_grid.grd
 
 
 ### mkMonthlyPrcp.r
